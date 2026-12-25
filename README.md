@@ -116,11 +116,16 @@ tests/                # pytest unit tests
 data/                 # dataset export helper
 ```
 
-## Not in this phase (future work)
+## Scope of this repository
 
-72-hour temperature forecasting was benchmarked in an earlier iteration
-(XGBoost champion) but has been descoped from this phase to keep the
-project focused on the single, better-validated flood
-classification task. Africa's Talking IVR/SMS delivery, the Yoruba voice
-layer, live CHIRPS/MODIS/NIHSA ingestion, and the CliNode sensor network
-remain designed.
+This repository holds the flood classification model, its API and the
+browser forecast interface. Clisense also sends alerts to farmers by
+voice call, text message and WhatsApp. That delivery service is live
+and its code is kept outside this repository.
+
+## Planned work
+
+- CliNode field sensors: designed, not yet deployed in the field.
+- Live CHIRPS, MODIS and NIHSA data feeds.
+- 72-hour temperature forecasting: benchmarked in an earlier version
+  and left out here to focus on flood classification.
