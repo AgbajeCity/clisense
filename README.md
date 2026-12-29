@@ -121,11 +121,11 @@ data/                 # dataset export helper
 This repository holds the flood classification model, its API and the
 browser forecast interface. Clisense also sends alerts to farmers by
 voice call, text message and WhatsApp. That delivery service is live
-and its code is kept outside this repository.
+and its code is kept outside this repository. CliNode field sensors
+are in the field.
 
 ## Planned work
 
-- CliNode field sensors: designed, not yet deployed in the field.
 - Live CHIRPS, MODIS and NIHSA data feeds.
 - 72-hour temperature forecasting: benchmarked in an earlier version
   and left out here to focus on flood classification.
