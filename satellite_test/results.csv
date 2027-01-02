@@ -1,0 +1,31 @@
+lead_days,model,inputs,days,high_days,precision,recall,f1,avg_precision
+1,repeats today,today's flow,2192,128,0.586,0.586,0.586,
+1,Random Forest,season only,2192,128,0.265,0.805,0.399,0.3
+1,Random Forest,"satellites, no river reading",2192,128,0.323,0.547,0.406,0.322
+1,Random Forest,river only,2192,128,0.478,0.766,0.589,0.635
+1,Random Forest,river and CHIRPS,2192,128,0.478,0.672,0.558,0.579
+1,Random Forest,"river, CHIRPS and MODIS",2192,128,0.512,0.828,0.633,0.562
+1,XGBoost,"river, CHIRPS and MODIS",2192,128,0.525,0.648,0.58,0.579
+1,Decision Tree,"river, CHIRPS and MODIS",2192,128,0.449,0.797,0.575,0.604
+1,Neural network,"river, CHIRPS and MODIS",2192,128,0.361,0.656,0.465,0.463
+1,Logistic regression,"river, CHIRPS and MODIS",2192,128,0.541,0.773,0.637,0.714
+2,repeats today,today's flow,2192,128,0.43,0.43,0.43,
+2,Random Forest,season only,2192,128,0.265,0.781,0.395,0.3
+2,Random Forest,"satellites, no river reading",2192,128,0.279,0.547,0.369,0.305
+2,Random Forest,river only,2192,128,0.324,0.75,0.453,0.407
+2,Random Forest,river and CHIRPS,2192,128,0.367,0.648,0.469,0.405
+2,Random Forest,"river, CHIRPS and MODIS",2192,128,0.383,0.664,0.486,0.38
+2,XGBoost,"river, CHIRPS and MODIS",2192,128,0.356,0.625,0.453,0.368
+2,Decision Tree,"river, CHIRPS and MODIS",2192,128,0.291,0.484,0.364,0.274
+2,Neural network,"river, CHIRPS and MODIS",2192,128,0.257,0.492,0.338,0.314
+2,Logistic regression,"river, CHIRPS and MODIS",2192,128,0.332,0.844,0.477,0.428
+3,repeats today,today's flow,2192,128,0.438,0.438,0.438,
+3,Random Forest,season only,2192,128,0.271,0.742,0.397,0.304
+3,Random Forest,"satellites, no river reading",2192,128,0.307,0.711,0.429,0.28
+3,Random Forest,river only,2192,128,0.335,0.711,0.455,0.385
+3,Random Forest,river and CHIRPS,2192,128,0.37,0.664,0.475,0.388
+3,Random Forest,"river, CHIRPS and MODIS",2192,128,0.41,0.555,0.472,0.37
+3,XGBoost,"river, CHIRPS and MODIS",2192,128,0.367,0.625,0.462,0.342
+3,Decision Tree,"river, CHIRPS and MODIS",2192,128,0.221,0.789,0.346,0.263
+3,Neural network,"river, CHIRPS and MODIS",2192,128,0.186,0.695,0.294,0.3
+3,Logistic regression,"river, CHIRPS and MODIS",2192,128,0.344,0.664,0.453,0.414

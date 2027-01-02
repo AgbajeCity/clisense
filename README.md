@@ -22,7 +22,11 @@ Four architectures are benchmarked against a naive persistence baseline:
 on real historical rainfall (see Dataset below). **MLP Neural Network** wins
 (highest F1) and is the deployed champion.
 
-## Results (2024 held-out test set, 366 records)
+## Results (2024 held-out test set, 366 simulated records)
+
+The rainfall in this test is real. The river flow and the flood days are simulated
+from it (see Dataset), so the table compares methods. It does not measure accuracy
+on real floods. For a test on real records, see the next section.
 
 | Model | Flood accuracy | Flood F1 |
 |-------|---------------:|---------:|
@@ -37,6 +41,16 @@ where MLP leads. Discharge features (current discharge and its 1- and 3-day
 lags) account for ~74% of the champion's importance (permutation importance,
 since MLP has no native `feature_importances_`). Full metrics are in
 `models/benchmark_metrics.json`; figures are in `assets/`.
+
+## Test on satellite records (January 2027)
+
+`satellite_test/` runs the same question on CHIRPS rainfall, MODIS land surface
+temperature and vegetation, and an independent record of river flow (GloFAS, from
+Copernicus). Over 2,192 days from 2019 to 2024, the Random Forest found 83% of
+high-flow days one day ahead, against 59% for the rule that tomorrow repeats
+today. About half of its warnings were false alarms, and the gain in F1 (0.633
+against 0.586) could still be chance. Method, limits, and data are in
+`satellite_test/README.md`.
 
 ## Architecture
 
@@ -62,7 +76,9 @@ environment, so river discharge is derived from that real rainfall via a
 rainfall-runoff transfer function calibrated to the corridor's published
 Aug-Sep discharge peak of ~150 m3/s (Ogundolie et al., 2024); soil moisture
 and a vegetation index are similarly derived, coupled to real 30-day
-rainfall. ~3,285 daily records after dropping rows without full lag context,
+rainfall. The flood label is simulated too: a day is marked as flood risk with a
+probability that rises with the derived discharge and the 7-day rainfall, plus
+random noise. ~3,285 daily records after dropping rows without full lag context,
 overall flood rate ~25%. Full provenance disclosure in `data/README.md` and
 the `app/model_core.py` module docstring.
 
@@ -114,18 +130,21 @@ models/               # champion joblib artefacts (regenerated) + benchmark_metr
 assets/               # confusion matrix, feature importance, seasonal risk figures
 tests/                # pytest unit tests
 data/                 # dataset export helper
+satellite_test/       # the same question on CHIRPS, MODIS and GloFAS records
 ```
 
 ## Scope of this repository
 
 This repository holds the flood classification model, its API and the
 browser forecast interface. Clisense also sends alerts to farmers by
-voice call, text message and WhatsApp. That delivery service is live
-and its code is kept outside this repository. CliNode field sensors
+voice call, text message and WhatsApp. That service is live, it uses
+CHIRPS rainfall and MODIS land surface temperature, and its code is
+kept outside this repository. CliNode field sensors
 are in the field.
 
 ## Planned work
 
-- Live CHIRPS, MODIS and NIHSA data feeds.
+- River gauge readings from NIHSA, to replace the simulated flow.
+- Live CHIRPS and MODIS feeds in this open version.
 - 72-hour temperature forecasting: benchmarked in an earlier version
   and left out here to focus on flood classification.
